@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>End to End Encryption Model</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<div class="top">
+  <h1>End-to-End Encrypted Chat</h1>
+  <p>Information and Network Security - Mini Project</p>
+</div>
+
+<div class="main">
+  <div class="controls">
+    <span>Using: <b id="alg">X25519</b> + HKDF-SHA256 + AES-256-GCM</span>
+    <button id="tamperBtn" type="button">Attack: tamper next message</button>
+    <button id="newKeysBtn" type="button">Generate new keys</button>
+  </div>
+
+  <div class="row">
+    <!-- Alice -->
+    <div class="box">
+      <h2>Alice</h2>
+      <div class="keys">
+        <div>Public key: <code id="alice-pub">...</code></div>
+        <div>Shared secret: <code id="alice-secret">...</code></div>
+        <div>Safety number: <code id="alice-safety">...</code></div>
+      </div>
+      <div class="chat" id="alice-chat"></div>
+      <form class="send" id="alice-form">
+        <input id="alice-input" placeholder="Type a message to Bob" autocomplete="off">
+        <button type="submit">Send</button>
+      </form>
+    </div>
+
+    <!-- Server -->
+    <div class="box server">
+      <h2>Server (what it can see)</h2>
+      <p class="sub">The server only forwards the encrypted data. It does not have any private key.</p>
+      <div id="log"></div>
+    </div>
+
+    <!-- Bob -->
+    <div class="box">
+      <h2>Bob</h2>
+      <div class="keys">
+        <div>Public key: <code id="bob-pub">...</code></div>
+        <div>Shared secret: <code id="bob-secret">...</code></div>
+        <div>Safety number: <code id="bob-safety">...</code></div>
+      </div>
+      <div class="chat" id="bob-chat"></div>
+      <form class="send" id="bob-form">
+        <input id="bob-input" placeholder="Type a message to Alice" autocomplete="off">
+        <button type="submit">Send</button>
+      </form>
+    </div>
+  <footer>Made by: Arjun Krishna Rao(NNM24CB006);Anvith Shetty(NNM24CB012);Ayush Hegde(NNM24CB014);Thirthesh(NNM24CB065)&nbsp;|&nbsp; Built using the Web Crypto API</footer>
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
